@@ -1,26 +1,31 @@
 
 import ContactMessage from '../../models/contactMessage.model.js';
 import transporter from '../../config/email.js';
+import { z } from 'zod';
+
+const contactSchema = z.object({
+    name: z.string().trim().min(1).max(100),
+    email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+    subject: z.string().trim().min(1).max(150),
+    message: z.string().trim().min(1).max(3000),
+});
 
 const createContactMessage = async (req, res) => {
     try {
-        const { name, email, subject, message } = req.body;
+                const result = contactSchema.safeParse(req.body);
 
-        if (!name || !email || !subject || !message) {
+        if (!result.success) {
+            const field = result.error.issues[0].path[0];
+
             return res.status(400).json({
                 success: false,
-                message: 'Please provide all required fields.',
+                message: field
+                    ? `Please check the ${field} field.`
+                    : 'Please provide all required fields.',
             });
         }
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(email.trim())) {
-            return res.status(400).json({
-                success: false,
-                message: 'Please provide a valid email address.',
-            });
-        }
+        const { name, email, subject, message } = result.data;
 
         const newMessage = await ContactMessage.create({
             name: name.trim(),
