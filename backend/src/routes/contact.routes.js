@@ -7,11 +7,12 @@ import createContactMessage from '../controllers/contact/createContactMessage.co
 import getContactMessages from '../controllers/contact/getContactMessages.controller.js';
 import updateContactMessageStatus from '../controllers/contact/updateContactMessageStatus.controller.js';
 import deleteContactMessage from '../controllers/contact/deleteContactMessage.controller.js';
+import { contactLimiter } from '../middlewares/rateLimit.middleware.js';
 
 const router = express.Router();
 
 // Public contact form submission
-router.post('/', createContactMessage);
+router.post('/',contactLimiter, createContactMessage);
 
 // Superadmin-only message retrieval
 router.get(

@@ -7,6 +7,7 @@ import wisdomNuggetRoutes from './routes/wisdomNugget.route.js';
 import contactRoutes from './routes/contact.routes.js';
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Middleware
 app.use(cors({

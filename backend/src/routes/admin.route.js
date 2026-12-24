@@ -11,6 +11,7 @@ import updateAdmin from '../controllers/admin/updateAdmin.controller.js';
 import updateAdminStatus from '../controllers/admin/updateAdminStatus.controller.js';
 import resetAdminPassword from '../controllers/admin/resetAdminPassword.controller.js';
 
+
 const router = express.Router();
 
 // Create a secondary administrator
