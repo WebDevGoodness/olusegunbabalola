@@ -4,10 +4,10 @@ import generateToken from '../../utils/generateToken.js';
 
 const loginUser = async (req, res) => {
     try {
-        const { username, password } = req.body;
+        const { username, password } = req.body || {};
 
         // Validate input
-        if (!username || !password) {
+        if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
         return res.status(400).json({
             success: false,
             message: 'Username and password are required',
@@ -59,10 +59,13 @@ const loginUser = async (req, res) => {
         },
         });
     } catch (error) {
+
+        console.error('Login error:', error.message);
+
         return res.status(500).json({
             success: false,
             message: 'Login failed',
-            error: error.message,
+            
             });
         }
 };
