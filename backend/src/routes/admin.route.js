@@ -10,9 +10,11 @@ import getAdmin from '../controllers/admin/getAdmin.controller.js';
 import updateAdmin from '../controllers/admin/updateAdmin.controller.js';
 import updateAdminStatus from '../controllers/admin/updateAdminStatus.controller.js';
 import resetAdminPassword from '../controllers/admin/resetAdminPassword.controller.js';
+import validateId from '../middlewares/validateId.middleware.js';
 
 
 const router = express.Router();
+router.param('id', validateId);
 
 // Create a secondary administrator
 router.post(

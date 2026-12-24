@@ -8,8 +8,10 @@ import getNuggets from '../controllers/wisdomNuggets/getNuggets.controller.js';
 import getNugget from '../controllers/wisdomNuggets/getNugget.controller.js';
 import updateNugget from '../controllers/wisdomNuggets/updateNugget.controller.js';
 import deleteNugget from '../controllers/wisdomNuggets/deleteNugget.controller.js';
+import validateId from '../middlewares/validateId.middleware.js';
 
 const router = express.Router();
+router.param('id', validateId);
 
 // Public routes
 router.get('/', getNuggets);

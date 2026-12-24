@@ -8,8 +8,10 @@ import getContactMessages from '../controllers/contact/getContactMessages.contro
 import updateContactMessageStatus from '../controllers/contact/updateContactMessageStatus.controller.js';
 import deleteContactMessage from '../controllers/contact/deleteContactMessage.controller.js';
 import { contactLimiter } from '../middlewares/rateLimit.middleware.js';
+import validateId from '../middlewares/validateId.middleware.js';
 
 const router = express.Router();
+router.param('id', validateId);
 
 // Public contact form submission
 router.post('/',contactLimiter, createContactMessage);
