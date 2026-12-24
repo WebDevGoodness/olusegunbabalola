@@ -3,12 +3,21 @@ import ContactMessage from '../../models/contactMessage.model.js';
 
 const getContactMessages = async (req, res) => {
     try {
-        const messages = await ContactMessage.find()
-            .sort({ createdAt: -1 });
+                const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+        const limit = 10;
+
+        const [messages, total] = await Promise.all([
+            ContactMessage.find()
+                .sort({ createdAt: -1 })
+                .skip((page - 1) * limit)
+                .limit(limit),
+            ContactMessage.countDocuments(),
+        ]);
 
         return res.status(200).json({
             success: true,
-            count: messages.length,
+            count: total,
+            totalPages: Math.max(Math.ceil(total / limit), 1),
             messages,
         });
 

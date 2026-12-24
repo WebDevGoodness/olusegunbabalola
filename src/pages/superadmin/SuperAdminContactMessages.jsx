@@ -7,6 +7,10 @@ function SuperAdminContactMessages() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [total, setTotal] = useState(0);
+
     const navigate = useNavigate();
 
     const fetchMessages = async () => {
@@ -14,9 +18,13 @@ function SuperAdminContactMessages() {
             setLoading(true);
             setError('');
 
-            const data = await apiRequest('/contact');
+            const data = await apiRequest(`/contact?page=${page}`);
 
             setMessages(data.messages);
+            setTotalPages(data.totalPages);
+            setTotal(data.count);
+
+            if (page > data.totalPages) setPage(data.totalPages);
         } catch (error) {
             setError(error.message);
         } finally {
@@ -57,7 +65,7 @@ function SuperAdminContactMessages() {
 
     useEffect(() => {
         fetchMessages();
-    }, []);
+    }, [page]);
 
     return (
         <div className="min-h-screen bg-gray-50 p-4 sm:p-6 lg:p-8">
@@ -85,7 +93,7 @@ function SuperAdminContactMessages() {
             {!loading && messages.length > 0 && (
                 <div className="space-y-4">
                     <p className="font-semibold">
-                        Total messages: {messages.length}
+                        Total messages: {total}
                     </p>
 
                     {messages.map((message) => (
@@ -140,6 +148,25 @@ function SuperAdminContactMessages() {
                     ))}
                 </div>
             )}
+            <div className="flex items-center gap-4 mt-6">
+                <button
+                    onClick={() => setPage(page - 1)}
+                    disabled={loading || page <= 1}
+                    className="px-4 py-2 border rounded disabled:opacity-50"
+                >
+                    Previous
+                </button>
+
+                <span>Page {page} of {totalPages}</span>
+
+                <button
+                    onClick={() => setPage(page + 1)}
+                    disabled={loading || page >= totalPages}
+                    className="px-4 py-2 border rounded disabled:opacity-50"
+                >
+                    Next
+                </button>
+            </div>
         </div>
     );
 }
